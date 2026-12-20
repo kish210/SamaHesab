@@ -18,10 +18,13 @@
 > (بین نسخهٔ ۲.۹ تا ۳.۰.۵۴ فقط نصابِ وب منتشر می‌شد.) بستهٔ ماژول‌های اختیاری (`*.mspkg` + `modules-catalog.json`) هم‌چنان جدا منتشر می‌شود.
 
 **دانلودِ مستقیم (از GitHub Releases):**
-- نصابِ وب (سرور + وب): [`SamaHesab_Web_Setup_v3.0.59.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.59/SamaHesab_Web_Setup_v3.0.59.exe)
-- کلاینتِ ویندوزی (صندوق/رستوران/انبار): [`SamaHesab_Client_Setup_v3.0.59.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.59/SamaHesab_Client_Setup_v3.0.59.exe)
+- نصابِ وب (سرور + وب): [`SamaHesab_Web_Setup_v3.0.60.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.60/SamaHesab_Web_Setup_v3.0.60.exe)
+- کلاینتِ ویندوزی (صندوق/رستوران/انبار): [`SamaHesab_Client_Setup_v3.0.60.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.60/SamaHesab_Client_Setup_v3.0.60.exe)
 >
 > 🐧 **Ubuntu/Linux:** از `installer/linux/` استفاده کنید (`build-linux.sh` سپس `install.sh`) — راهنما: [`installer/linux/README.md`](installer/linux/README.md).
+
+> **تازه در ۳.۰.۶۰ — بک‌لاگِ astra: موجودیِ اتمیک (P0-05):**
+> کاهشِ موجودی با `UPDATE` شرطیِ اتمیک در دیتابیس (در همان تراکنش: شرطِ کافی‌بودن داخلِ دستور) و افزایش با میانگینِ موزونِ اتمیک در همهٔ مسیرها (فروش، خرید، برگشت‌ها، انتقال، رسید، حواله، انبارگردانی، ضایعات)؛ ستون `RowVersion` به‌عنوان توکنِ هم‌روندی تا دو تراکنشِ هم‌زمان تغییرِ هم را بازنویسی نکنند. (۱۵۱۱ تستِ خودکار سبز.)
 
 > **تازه در ۳.۰.۵۹ — بک‌لاگِ astra: شماره‌گذاریِ اتمیکِ فاکتور فروش/خرید (P0-03):**
 > شمارهٔ فاکتور فروش/خرید از شمارندهٔ اتمیکِ دیتابیس (`dbo.__DocSequences`، در همان تراکنشِ ثبت) گرفته می‌شود تا دو ثبتِ هم‌زمان هرگز شمارهٔ تکراری نگیرند؛ ایندکسِ یکتای شمارهٔ فاکتور هم در سطحِ دیتابیس اضافه شد. شمارهٔ دستی همچنان اولویت دارد. (۱۵۰۴ تستِ خودکار سبز.)
