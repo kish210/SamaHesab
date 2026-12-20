@@ -18,10 +18,13 @@
 > (بین نسخهٔ ۲.۹ تا ۳.۰.۵۴ فقط نصابِ وب منتشر می‌شد.) بستهٔ ماژول‌های اختیاری (`*.mspkg` + `modules-catalog.json`) هم‌چنان جدا منتشر می‌شود.
 
 **دانلودِ مستقیم (از GitHub Releases):**
-- نصابِ وب (سرور + وب): [`SamaHesab_Web_Setup_v3.0.60.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.60/SamaHesab_Web_Setup_v3.0.60.exe)
-- کلاینتِ ویندوزی (صندوق/رستوران/انبار): [`SamaHesab_Client_Setup_v3.0.60.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.60/SamaHesab_Client_Setup_v3.0.60.exe)
+- نصابِ وب (سرور + وب): [`SamaHesab_Web_Setup_v3.0.61.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.61/SamaHesab_Web_Setup_v3.0.61.exe)
+- کلاینتِ ویندوزی (صندوق/رستوران/انبار): [`SamaHesab_Client_Setup_v3.0.61.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.61/SamaHesab_Client_Setup_v3.0.61.exe)
 >
 > 🐧 **Ubuntu/Linux:** از `installer/linux/` استفاده کنید (`build-linux.sh` سپس `install.sh`) — راهنما: [`installer/linux/README.md`](installer/linux/README.md).
+
+> **تازه در ۳.۰۶۱ — بک‌لاگِ astra: تراکنشِ واحدِ سازگار با ExecutionStrategy (P0-02 مرحله ۱):**
+> API تازهٔ `IUnitOfWork.ExecuteInTransactionAsync` (اجرا داخلِ ExecutionStrategy، پاک‌کردنِ ChangeTracker در تلاشِ مجدد، rollback در خطای کاری/استثنا) و انتقالِ ۴ هندلرِ مالیِ چند-`SaveChanges` (وام، قسط وام، استهلاک دارایی‌ها، اسناد دوره‌ای) به آن. (۱۵۱۵ تستِ خودکار سبز.)
 
 > **تازه در ۳.۰.۶۰ — بک‌لاگِ astra: موجودیِ اتمیک (P0-05):**
 > کاهشِ موجودی با `UPDATE` شرطیِ اتمیک در دیتابیس (در همان تراکنش: شرطِ کافی‌بودن داخلِ دستور) و افزایش با میانگینِ موزونِ اتمیک در همهٔ مسیرها (فروش، خرید، برگشت‌ها، انتقال، رسید، حواله، انبارگردانی، ضایعات)؛ ستون `RowVersion` به‌عنوان توکنِ هم‌روندی تا دو تراکنشِ هم‌زمان تغییرِ هم را بازنویسی نکنند. (۱۵۱۱ تستِ خودکار سبز.)
