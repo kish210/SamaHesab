@@ -1,11 +1,11 @@
-# سامانهٔ جامع «سما حساب» — نسخهٔ ۳.۰.۵۵
+# سامانهٔ جامع «سما حساب» — نسخهٔ ۳.۰.۵۶
 
 > یک نرم‌افزار **حسابداری و مدیریت کسب‌وکار (ERP)** کاملِ فارسی، راست‌به‌چپ، با تقویم شمسی — در سطحِ سپیدار/هلو/راهکاران (SMB).
 > معماری مبتنی بر **سرور مرکزی (Web API)**: همهٔ کاربران از طریقِ **مرورگر** به سرور وصل می‌شوند، نه مستقیم به پایگاه‌داده.
 
 ---
 
-## ⬇️ دانلود (نسخهٔ ۳.۰.۵۵)
+## ⬇️ دانلود (نسخهٔ ۳.۰.۵۶)
 
 **نصابِ کاملِ خودکفا** (شاملِ .NET runtime — نیازی به پیش‌نیاز ندارد):
 
@@ -18,10 +18,15 @@
 > (بین نسخهٔ ۲.۹ تا ۳.۰.۵۴ فقط نصابِ وب منتشر می‌شد.) بستهٔ ماژول‌های اختیاری (`*.mspkg` + `modules-catalog.json`) هم‌چنان جدا منتشر می‌شود.
 
 **دانلودِ مستقیم (از GitHub Releases):**
-- نصابِ وب (سرور + وب): [`SamaHesab_Web_Setup_v3.0.55.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.55/SamaHesab_Web_Setup_v3.0.55.exe)
-- کلاینتِ ویندوزی (صندوق/رستوران/انبار): [`SamaHesab_Client_Setup_v3.0.55.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.55/SamaHesab_Client_Setup_v3.0.55.exe)
+- نصابِ وب (سرور + وب): [`SamaHesab_Web_Setup_v3.0.56.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.56/SamaHesab_Web_Setup_v3.0.56.exe)
+- کلاینتِ ویندوزی (صندوق/رستوران/انبار): [`SamaHesab_Client_Setup_v3.0.56.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.56/SamaHesab_Client_Setup_v3.0.56.exe)
 >
 > 🐧 **Ubuntu/Linux:** از `installer/linux/` استفاده کنید (`build-linux.sh` سپس `install.sh`) — راهنما: [`installer/linux/README.md`](installer/linux/README.md).
+
+> **تازه در ۳.۰.۵۶ — کارت پرسنلی: دستگاهِ مورداعتماد + کدِ پیامکی (OTP):**
+> **۱) دستگاهِ مورداعتماد:** پس از یک‌بار ثبتِ تردد با «رمزِ حضور» و تیکِ «این دستگاه را به خاطر بسپار»، همان گوشی ترددهایِ بعدی را بدونِ رمز/اثر انگشت ثبت می‌کند (`VerifiedBy=DEVICE`). دستگاه به حسابِ حضور گره خورده است؛ با تغییرِ رمز یا حذفِ دستگاه همان لحظه باطل می‌شود. فهرست/حذفِ دستگاه‌ها در `/attendance/mobile`.
+> **۲) OTP پیامکی:** کدِ ۶رقمیِ ۳دقیقه‌ای به موبایلِ ثبت‌شدهٔ کارمند (`VerifiedBy=OTP`) — برایِ وقتی گوشی passkey/اثر انگشت ندارد.
+> **۳) مهاجرت `108_AttendanceTrustedDevices.sql`** (جدولِ `Hrm.AttendanceTrustedDevices` + ستون‌هایِ `Otp*`) و ماژولِ Attendance 1.6.0. (۱۴۹۷ تستِ خودکار سبز.)
 
 > **تازه در ۳.۰.۵۵ — کلاینتِ ویندوزی دوباره منتشر شد + لینک‌های دانلود از GitHub:**
 > **۱) دو نصاب در ریلیزِ واحدِ `v3.0.55`:** نصابِ وب (`SamaHesab_Web_Setup_v3.0.55.exe`) و کلاینتِ ویندوزی (`SamaHesab_Client_Setup_v3.0.55.exe` — صندوق فروشگاه، صندوق رستوران، گارسون، آشپزخانه، انبار، حضور و مهاجرت) — هر دو در یک Release.
