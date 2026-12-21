@@ -18,10 +18,12 @@
 > (بین نسخهٔ ۲.۹ تا ۳.۰.۵۴ فقط نصابِ وب منتشر می‌شد.) بستهٔ ماژول‌های اختیاری (`*.mspkg` + `modules-catalog.json`) هم‌چنان جدا منتشر می‌شود.
 
 **دانلودِ مستقیم (از GitHub Releases):**
-- نصابِ وب (سرور + وب): [`SamaHesab_Web_Setup_v3.0.61.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.61/SamaHesab_Web_Setup_v3.0.61.exe)
-- کلاینتِ ویندوزی (صندوق/رستوران/انبار): [`SamaHesab_Client_Setup_v3.0.61.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.61/SamaHesab_Client_Setup_v3.0.61.exe)
+- نصابِ وب (سرور + وب): [`SamaHesab_Web_Setup_v3.0.67.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.67/SamaHesab_Web_Setup_v3.0.67.exe)
+- کلاینتِ ویندوزی (صندوق/رستوران/انبار): [`SamaHesab_Client_Setup_v3.0.67.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.67/SamaHesab_Client_Setup_v3.0.67.exe)
 >
 > 🐧 **Ubuntu/Linux:** از `installer/linux/` استفاده کنید (`build-linux.sh` سپس `install.sh`) — راهنما: [`installer/linux/README.md`](installer/linux/README.md).
+
+> **تازه در ۳.۰۶۷ — بک‌لاگِ astra (نسخه‌های ۳٫۰۶۲ تا ۳٫۰۶۷):** idempotencyِ عملیات‌های تکرارشونده (P0-06، `Cfg.OperationExecutions`)، شیفتِ عبوری از نیمه‌شب در حضور و غیاب (P0-08)، تنظیماتِ حساس (نمای «تنظیم شده/نشده» بدون افشای راز، ماسکِ Audit، `ProblemDetails` با کدِ پایدار)، یک مرجعِ واحدِ اشخاص و مانده (`PartyProfileService` + بازسازیِ کشِ مانده)، سرویسِ مشترکِ تاریخِ شمسی + ستونِ `DATE` موازیِ `DateGregorian` در دفترِ معین، و گاردِ ارجاعاتِ شرکت/شعبه در فروش/خرید/سند/ویرایش/علاقه‌مندی‌ها (مهاجرت‌های ۱۱۱ تا ۱۱۵؛ ۱۵۸۳ تستِ خودکار سبز).
 
 > **تازه در ۳.۰۶۱ — بک‌لاگِ astra: تراکنشِ واحدِ سازگار با ExecutionStrategy (P0-02 مرحله ۱):**
 > API تازهٔ `IUnitOfWork.ExecuteInTransactionAsync` (اجرا داخلِ ExecutionStrategy، پاک‌کردنِ ChangeTracker در تلاشِ مجدد، rollback در خطای کاری/استثنا) و انتقالِ ۴ هندلرِ مالیِ چند-`SaveChanges` (وام، قسط وام، استهلاک دارایی‌ها، اسناد دوره‌ای) به آن. (۱۵۱۵ تستِ خودکار سبز.)
@@ -444,6 +446,40 @@ http://<آی‌پیِ-سرور>:5080/web/
 
 📗 **خودآموزِ گام‌به‌گام (شروعِ سریع، تصویری):** [`docs/خودآموز.md`](docs/خودآموز.md) — از اولین اجرا تا گزارش‌ها. (نسخهٔ PDF: `docs/SamaHesab-Tutorial.pdf` — همراهِ نصاب نیز توزیع می‌شود.)
 📘 راهنمای کاملِ کاربر: [`docs/SamaHesab-UserGuide.pdf`](docs/SamaHesab-UserGuide.pdf)
+
+---
+
+## 🛠 ساخت از منبع (توسعه‌دهنده)
+
+**پیش‌نیازها:** .NET 9 SDK · Node.js (برایِ کلاینتِ وب) · SQL Server · (برای ساختِ نصاب) Inno Setup 6.
+
+```bash
+# ۱) ساخت و تست
+dotnet build SamaHesab.sln -c Release
+dotnet test  tests/SamaHesab.Tests            # ۱۴۹۲ تست
+
+# ۲) اجرای سرور API (روی 5080) — کلاینتِ وب را هم زیرِ /web/ سرو می‌کند
+cd src/SamaHesab.API && dotnet run -c Release
+# رشتهٔ اتصال در src/SamaHesab.API/appsettings.json تنظیم شود
+
+# ۳) توسعهٔ کلاینتِ وب (dev server، جدا از API)
+cd web && npm install && npm run dev
+```
+
+### ساختِ نصاب
+```bash
+pwsh installer/publish-web.ps1        # فقط API+وب — سریع‌تر از publish-all.ps1 (که دسکتاپ را هم می‌سازد)
+ISCC installer\web-setup.iss          # -> installer/Output/SamaHesab_Web_Setup_v<نسخه>.exe
+pwsh installer/build-modules.ps1      # بستهٔ ماژول‌های اختیاری (.mspkg) + کاتالوگ
+```
+
+### ساخت و نصب رویِ Ubuntu/Linux
+```bash
+./installer/linux/build-linux.sh      # -> dist-linux/api (self-contained linux-x64 + وب)
+sudo ./installer/linux/install.sh --src dist-linux/api \
+  --conn "Server=localhost;Database=SamaHesab;User Id=sa;Password=***;TrustServerCertificate=True"
+```
+راهنمایِ کامل (سرویسِ systemd، به‌روزرسانی، حذف): [`installer/linux/README.md`](installer/linux/README.md).
 
 ---
 
