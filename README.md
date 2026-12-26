@@ -18,10 +18,12 @@
 > (بین نسخهٔ ۲.۹ تا ۳.۰.۵۴ فقط نصابِ وب منتشر می‌شد.) بستهٔ ماژول‌های اختیاری (`*.mspkg` + `modules-catalog.json`) هم‌چنان جدا منتشر می‌شود.
 
 **دانلودِ مستقیم (از GitHub Releases):**
-- نصابِ وب (سرور + وب): [`SamaHesab_Web_Setup_v3.0.67.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.67/SamaHesab_Web_Setup_v3.0.67.exe)
-- کلاینتِ ویندوزی (صندوق/رستوران/انبار): [`SamaHesab_Client_Setup_v3.0.67.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.67/SamaHesab_Client_Setup_v3.0.67.exe)
+- نصابِ وب (سرور + وب): [`SamaHesab_Web_Setup_v3.0.68.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.68/SamaHesab_Web_Setup_v3.0.68.exe)
+- کلاینتِ ویندوزی (صندوق/رستوران/انبار): [`SamaHesab_Client_Setup_v3.0.68.exe`](https://github.com/kish210/SamaHesab/releases/download/v3.0.68/SamaHesab_Client_Setup_v3.0.68.exe)
 >
 > 🐧 **Ubuntu/Linux:** از `installer/linux/` استفاده کنید (`build-linux.sh` سپس `install.sh`) — راهنما: [`installer/linux/README.md`](installer/linux/README.md).
+
+> **تازه در ۳.۰۶۸ — Docker و SaaS چند-tenant:** تصویرِ واحدِ `Dockerfile` (API + وب React + پنل فروش/مهمان با کاربرِ غیر-root و healthcheck)، `docker-compose.yml` تک‌نمونه (SQL Server 2022 + API + volumeهای داده/پشتیبان)، و ساختارِ SaaS در `deploy/saas/` (Traefik v3 + Let's Encrypt، یک کانتینر و DB/لاگین SQL مستقل برای هر tenant، `provision-tenant.sh`، README عملیات/امنیت)؛ `BackupService` نامِ DB را از connection string می‌خواند، رمزِ اولیهٔ admin از `Seed__AdminPassword` و `/health` نامِ نمونه را برمی‌گرداند (۷ تستِ Docker/SaaS؛ ۱۵۹۳ تستِ خودکار سبز).
 
 > **تازه در ۳.۰۶۷ — بک‌لاگِ astra (نسخه‌های ۳٫۰۶۲ تا ۳٫۰۶۷):** idempotencyِ عملیات‌های تکرارشونده (P0-06، `Cfg.OperationExecutions`)، شیفتِ عبوری از نیمه‌شب در حضور و غیاب (P0-08)، تنظیماتِ حساس (نمای «تنظیم شده/نشده» بدون افشای راز، ماسکِ Audit، `ProblemDetails` با کدِ پایدار)، یک مرجعِ واحدِ اشخاص و مانده (`PartyProfileService` + بازسازیِ کشِ مانده)، سرویسِ مشترکِ تاریخِ شمسی + ستونِ `DATE` موازیِ `DateGregorian` در دفترِ معین، و گاردِ ارجاعاتِ شرکت/شعبه در فروش/خرید/سند/ویرایش/علاقه‌مندی‌ها (مهاجرت‌های ۱۱۱ تا ۱۱۵؛ ۱۵۸۳ تستِ خودکار سبز).
 
